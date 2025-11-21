@@ -1,40 +1,28 @@
-# 🧩 Microservices Conference Management
+# Activité Pratique N°4: Microservices Conference 
 
-## 1. Description du projet
+## 1. Contexte et objectif
 
-Ce projet est une application basée sur une architecture **microservices** permettant de gérer :
-
--  **Keynotes** (intervenants)
--  **Conferences** (sessions, keynote associé, reviews, score…)
--  **Reviews** (avis sur les conférences)
--  **Front Angular** pour l’interface utilisateur
--  **Keycloak** pour l’authentification & l’autorisation (OAuth2 / OpenID Connect)
-
-Technos principales :
-
-- **Backend** : Java 17, Spring Boot 3, Spring Data JPA, Spring Security, OpenFeign
-- **Front** : Angular, Bootstrap
-- **Auth** : Keycloak (JWT)
-- **DB** : H2 / MySQL
+Ce projet met en œuvre une architecture de microservices pour la gestion d’une conférence technique : intervenants (keynotes), sessions (conferences) et avis (reviews).  
+L’ensemble est exposé via une interface Angular et sécurisé par Keycloak (OAuth2 / OpenID Connect).
 
 ---
 
-## 2. Architecture globale
+## 2. Architecture
 
-Les services principaux sont :
+ `discovery-service` (Eureka Server) centralise l’enregistrement et la découverte des microservices.
+- `gateway-service` (Spring Cloud Gateway) sert de point d’entrée unique et route les requêtes vers les services métiers.
+- `keynote-service` gère le cycle de vie des intervenants (CRUD complet).
+- `conference-service` gère les conférences, leurs inscriptions, leurs scores et les reviews, et consomme `keynote-service` via OpenFeign pour enrichir les données.
+- `angular-front-app` fournit l’interface utilisateur pour administrer keynotes et conférences et consulter les avis.
+- `Keycloak` assure l’authentification et l’autorisation des utilisateurs à l’aide de jetons JWT.
 
-- `keynote-service` : gestion des intervenants (Keynotes)
-- `conference-service` : gestion des conférences et des reviews
-- `angular-front` : application SPA pour consommer les APIs
-- `keycloak` : serveur d’authentification
-
-![img.png](img.png)
+![architecture.png](architecture.png)
 
 ---
 
 ## 3. Microservices
 
-### 🎤 keynote-service
+### keynote-service
 
 Gère les intervenants :
 
@@ -86,3 +74,6 @@ public interface KeynoteRestClient {
     @GetMapping("/api/keynotes")
     List<KeynoteResponseDTO> getAllKeynotes();
 }
+```
+
+---
